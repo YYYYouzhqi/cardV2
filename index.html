@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>点击卡片加超哥</title>
+
+<meta name="description" content="点击卡片加超哥">
+<meta property="og:title" content="点击卡片加超哥">
+<meta property="og:description" content="点击卡片加超哥">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://yyyyyouzhiqi.github.io/card/photo_3x.jpg">
+<meta property="og:image:width" content="378">
+<meta property="og:image:height" content="393">
+<meta property="og:url" content="https://yyyyyouzhiqi.github.io/card/">
+<meta property="og:site_name" content="汽水音乐">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="点击卡片加超哥">
+<meta name="twitter:image" content="https://yyyyyouzhiqi.github.io/card/photo_3x.jpg">
+<link rel="canonical" href="https://yyyyyouzhiqi.github.io/card/">
+<link rel="icon" href="https://yyyyyouzhiqi.github.io/card/qishui-icon.png">
+
+<style>
+  :root{ --bg:#f2f2f4; --ink:#1a1a1c; --sub:#8b8b90; --line:#e8e8ec; --qishui:#00c96b; }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:16px/1.45 -apple-system,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .card{
+    display:flex; background:#fff; border-radius:12px; overflow:hidden;
+    width:min(92vw, 430px); box-shadow:0 2px 14px rgba(0,0,0,.08);
+    cursor:pointer; text-align:left; border:0; padding:0;
+    font:inherit; color:inherit;
+  }
+  .card:active{transform:scale(.99)}
+  .thumb{
+    width:128px; min-height:132px; flex:0 0 auto;
+    background:#e9e9f0 url("photo.jpg") center/cover no-repeat;
+  }
+  .body{padding:14px 16px 12px; flex:1; min-width:0; display:flex; flex-direction:column; justify-content:space-between}
+  .title{font-size:19px; font-weight:600; color:#111; line-height:1.35}
+  .src{display:flex; align-items:center; gap:7px; margin-top:16px}
+  .src .icon{
+    width:20px; height:20px; border-radius:5px; flex:0 0 auto;
+    background:#0b0b0f; display:flex; align-items:center; justify-content:center;
+  }
+  .src .icon i{display:block; width:9px; height:9px; border-radius:50%; background:var(--qishui)}
+  .src span{font-size:13px; color:#4a4a4f}
+  .hint{margin-top:10px; font-size:12px; color:var(--sub); text-align:center}
+</style>
+</head>
+<body>
+
+  <button class="card" id="card" aria-label="点击卡片加超哥">
+    <div class="thumb" role="img" aria-label="老师头像"></div>
+    <div class="body">
+      <div class="title">点击卡片加超哥</div>
+      <div class="src">
+        <span class="icon"><i></i></span>
+        <span>汽水音乐</span>
+      </div>
+    </div>
+  </button>
+
+<script>
+(function(){
+  var TARGET = "https://work.weixin.qq.com/ca/cawcde4190cfacb6e7";
+
+  function jump(){
+    location.href = TARGET;
+  }
+
+  document.getElementById("card").addEventListener("click", jump);
+
+  // 抖音内置浏览器打开时：先尝试直接跳转；被拦（重定向无反应）时可再点一次
+  // 如果页面把 TARGET 配成了 ?to=... 也支持
+  var qs = new URLSearchParams(location.search);
+  var to = qs.get("to");
+  if (to && /^https?:\/\//i.test(to)) TARGET = to;
+
+  // 自动跳（抖音里通常需要用户点一下才允许，给一点延迟）
+  if (qs.get("auto") !== "0") {
+    setTimeout(function(){ if (!document.hidden) jump(); }, 300);
+  }
+})();
+</script>
+</body>
+</html>
